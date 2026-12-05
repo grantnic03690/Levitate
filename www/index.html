@@ -1,9 +1,8 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>Levitate</title>
   <link rel="stylesheet" href="style.css" />
 </head>
@@ -11,25 +10,36 @@
   <div id="app">
     <!-- Home Screen -->
     <main id="home-view" class="view active">
+      <div class="ambient-bg"></div>
+
       <header class="header">
         <h1>Levitate</h1>
-        <p class="subtitle">Select a rhythm</p>
+        <p class="subtitle">Choose a rhythm</p>
       </header>
 
       <div class="techniques">
         <button class="tech-card" data-tech="box">
-          <div class="tech-title">Box Breathing</div>
-          <div class="tech-meta">4s in · 4s hold · 4s out · 4s hold</div>
+          <div class="tech-info">
+            <span class="tech-title">Box Breathing</span>
+            <span class="tech-meta">4 · 4 · 4 · 4</span>
+          </div>
+          <span class="tech-dot"></span>
         </button>
 
         <button class="tech-card" data-tech="relax">
-          <div class="tech-title">4-7-8 Calm</div>
-          <div class="tech-meta">4s in · 7s hold · 8s out</div>
+          <div class="tech-info">
+            <span class="tech-title">4-7-8 Calm</span>
+            <span class="tech-meta">4 · 7 · 8</span>
+          </div>
+          <span class="tech-dot"></span>
         </button>
 
         <button class="tech-card" data-tech="wimhof">
-          <div class="tech-title">Wim Hof Rhythm</div>
-          <div class="tech-meta">2s deep in · 1.5s let go</div>
+          <div class="tech-info">
+            <span class="tech-title">Wim Hof</span>
+            <span class="tech-meta">Deep rhythmic pace</span>
+          </div>
+          <span class="tech-dot"></span>
         </button>
       </div>
     </main>
@@ -37,17 +47,27 @@
     <!-- Session Screen -->
     <section id="session-view" class="view">
       <div class="top-bar">
-        <button id="back-btn" class="ghost-btn" aria-label="Back">Back</button>
+        <button id="back-btn" class="icon-btn" aria-label="Back">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M15 18l-6-6 6-6"/>
+          </svg>
+        </button>
+
         <span id="session-title" class="session-title"></span>
-        <button id="haptic-btn" class="ghost-btn active-haptic" aria-label="Toggle vibration">Vibe: On</button>
+
+        <button id="haptic-btn" class="icon-btn active" aria-label="Toggle vibration" title="Vibration">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="7" y="4" width="10" height="16" rx="2"/>
+            <path d="M3 8v8"/>
+            <path d="M21 8v8"/>
+          </svg>
+        </button>
       </div>
 
       <div class="stage">
-        <div class="aura"></div>
-        <div id="breath-circle" class="breath-circle">
-          <span id="phase-label" class="phase-label">Ready</span>
-          <span id="timer-label" class="timer-label"></span>
-        </div>
+        <div id="breath-halo" class="breath-halo"></div>
+        <div id="breath-orb" class="breath-orb"></div>
+        <div id="phase-label" class="phase-label"></div>
       </div>
 
       <div class="bottom-bar">
