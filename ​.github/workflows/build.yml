@@ -1,15 +1,17 @@
 name: Build Levitate APK
+
 on:
   push:
-    branches: [ "main", "master" ]
+    branches:
+      - main
   workflow_dispatch:
 
 jobs:
-  build:
+  build-apk:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout repository
+      - name: Checkout code
         uses: actions/checkout@v4
 
       - name: Setup Node.js
@@ -17,7 +19,7 @@ jobs:
         with:
           node-version: "20"
 
-      - name: Setup Java 17
+      - name: Setup Java
         uses: actions/setup-java@v4
         with:
           distribution: "temurin"
@@ -26,23 +28,17 @@ jobs:
       - name: Setup Android SDK
         uses: android-actions/setup-android@v3
 
-      - name: Install dependencies
+      - name: Install packages
         run: npm install
 
-      - name: Initialize Android project
+      - name: Add Android platform
         run: npx cap add android
 
-      - name: Set minSdkVersion to 28 (Android 9)
+      - name: Set minSdkVersion to 28
         run: |
-          node -e '
-            const fs = require("fs");
-            const path = "android/variables.gradle";
-            let content = fs.readFileSync(path, "utf8");
-            content = content.replace(/minSdkVersion\s*=\s*\d+/, "minSdkVersion = 28");
-            fs.writeFileSync(path, content);
-          '
+          sed -i 's/minSdkVersion = [0-9]*/minSdkVersion = 28/' android/variables.gradle
 
-      - name: Sync web assets
+      - name: Sync Capacitor
         run: npx cap sync android
 
       - name: Build Debug APK
@@ -51,8 +47,8 @@ jobs:
           chmod +x gradlew
           ./gradlew assembleDebug
 
-      - name: Upload APK artifact
+      - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: Levitate-Android-9-plus-APK
+          name: Levitate-APK
           path: android/app/build/outputs/apk/debug/app-debug.apk
