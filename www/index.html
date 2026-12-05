@@ -8,25 +8,42 @@
 </head>
 <body>
   <div id="app">
-    <!-- Scenic Atmospheric Background (Pure CSS/SVG, zero lag) -->
-    <div class="scenery" aria-hidden="true">
+    <!-- Scenic Night Moon & Lake Background (Pure CSS/SVG, zero CPU overhead) -->
+    <div id="scenery" class="scenery" aria-hidden="true">
+      <div class="sky-stars"></div>
       <div class="moon-orb"></div>
-      <div class="moon-reflection"></div>
-      <svg class="mountains" viewBox="0 0 400 240" preserveAspectRatio="none">
-        <path d="M0,155 Q65,112 135,142 T275,126 T400,148 L400,240 L0,240 Z" fill="#07121b" />
-        <path d="M0,175 Q95,142 185,168 T340,152 L400,165 L400,240 L0,240 Z" fill="#040b11" />
-        <rect x="0" y="182" width="400" height="58" fill="#03080d" />
+      <div class="moon-mist"></div>
+      <div class="lake-reflection"></div>
+      <svg class="landscape-svg" viewBox="0 0 400 280" preserveAspectRatio="none">
+        <path d="M0,130 Q55,95 118,125 T230,108 T335,128 L400,115 L400,280 L0,280 Z" fill="#08121c" opacity="0.85" />
+        <path d="M0,152 Q78,122 155,148 T290,132 L400,148 L400,280 L0,280 Z" fill="#050c14" />
+        <path d="M0,170 Q105,152 195,168 T355,158 L400,166 L400,280 L0,280 Z" fill="#040910" />
+        <rect x="0" y="172" width="400" height="108" fill="url(#lakeGrad)" />
+        <defs>
+          <linearGradient id="lakeGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#06121d" />
+            <stop offset="45%" stop-color="#040a12" />
+            <stop offset="100%" stop-color="#03070d" />
+          </linearGradient>
+        </defs>
       </svg>
     </div>
 
-    <!-- HOME VIEW -->
+    <!-- Ambient Bokeh Orbs for Practice Screen -->
+    <div id="practice-bokeh" class="practice-bokeh" aria-hidden="true">
+      <span class="bokeh b1"></span>
+      <span class="bokeh b2"></span>
+      <span class="bokeh b3"></span>
+    </div>
+
+    <!-- HOME SCREEN -->
     <main id="home-view" class="view active">
       <header class="top-nav">
         <div class="brand">
-          <span class="brand-oval"></span>
-          <span class="brand-name">Levitate</span>
+          <span class="brand-ring"></span>
+          <span class="brand-text">Levitate</span>
         </div>
-        <button id="settings-btn" class="circle-icon-btn" aria-label="Settings">
+        <button id="settings-btn" class="glass-circle-btn" aria-label="Settings">
           <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="12" cy="12" r="3"/>
             <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>
@@ -34,71 +51,93 @@
         </button>
       </header>
 
-      <div class="home-center">
+      <div class="home-upper">
         <p class="tagline">Breathe. Reset. Be present.</p>
-        <button id="start-btn" class="start-cta">
+      </div>
+
+      <div class="home-lower">
+        <button id="start-btn" class="start-btn">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
             <polygon points="6 4 20 12 6 20 6 4"/>
           </svg>
           <span>Start Breathing</span>
         </button>
-      </div>
 
-      <section class="technique-dock">
-        <div class="dock-title">Choose a technique</div>
-        <div class="technique-grid">
-          <button class="tech-tile active" data-tech="box">
-            <div class="tile-icon">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="4" y="4" width="16" height="16" rx="3"/>
-              </svg>
-            </div>
-            <span class="tile-name">Box<br/>Breathing</span>
-          </button>
+        <section class="technique-card-panel">
+          <div id="dock-toggle" class="dock-header">
+            <span>Choose a technique</span>
+            <svg class="dock-chevron" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="6 9 12 15 18 9"/>
+            </svg>
+          </div>
 
-          <button class="tech-tile" data-tech="relax">
-            <div class="tile-icon">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
-              </svg>
-            </div>
-            <span class="tile-name">4-7-8<br/>Calm</span>
-          </button>
+          <div id="technique-grid" class="technique-grid">
+            <button class="tech-item" data-tech="box">
+              <div class="tech-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="4" y="4" width="16" height="16" rx="3"/>
+                </svg>
+              </div>
+              <span class="tech-name">Box<br/>Breathing</span>
+            </button>
 
-          <button class="tech-tile" data-tech="wimhof">
-            <div class="tile-icon">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M19.07 4.93L4.93 19.07"/>
-              </svg>
-            </div>
-            <span class="tile-name">Wim Hof</span>
-          </button>
+            <button class="tech-item active" data-tech="relax">
+              <div class="tech-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+                </svg>
+              </div>
+              <span class="tech-name">4-7-8<br/>Calm</span>
+            </button>
 
-          <button class="tech-tile" data-tech="coherent">
-            <div class="tile-icon">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M3 9c3-3 6 3 9 0s6 3 9 0"/>
-                <path d="M3 15c3-3 6 3 9 0s6 3 9 0"/>
-              </svg>
-            </div>
-            <span class="tile-name">Coherent</span>
-          </button>
+            <button class="tech-item" data-tech="wimhof">
+              <div class="tech-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M19.07 4.93L4.93 19.07"/>
+                </svg>
+              </div>
+              <span class="tech-name">Wim Hof</span>
+            </button>
+
+            <button class="tech-item" data-tech="coherent">
+              <div class="tech-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 8c3-3 6 3 9 0s6 3 9 0"/>
+                  <path d="M3 12c3-3 6 3 9 0s6 3 9 0"/>
+                  <path d="M3 16c3-3 6 3 9 0s6 3 9 0"/>
+                </svg>
+              </div>
+              <span class="tech-name">Coherent</span>
+            </button>
+          </div>
+        </section>
+
+        <div class="home-indicator" aria-hidden="true">
+          <span class="ind-line"></span>
+          <span class="ind-dot"></span>
+          <span class="ind-line"></span>
         </div>
-      </section>
+      </div>
     </main>
 
-    <!-- PRACTICE VIEW (Ultra-clean, zero distractions) -->
+    <!-- PRACTICE SCREEN -->
     <section id="practice-view" class="view">
       <header class="top-nav">
-        <button id="back-btn" class="circle-icon-btn" aria-label="Exit">
+        <button id="back-btn" class="glass-circle-btn" aria-label="Back">
           <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
             <path d="M15 18l-6-6 6-6"/>
           </svg>
         </button>
 
-        <span class="nav-center-brand">Levitate</span>
+        <button id="tech-switcher-pill" class="tech-pill-dropdown" aria-label="Switch technique">
+          <span id="pill-tech-icon" class="pill-tech-icon"></span>
+          <span id="pill-tech-name">4-7-8 Calm</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="6 9 12 15 18 9"/>
+          </svg>
+        </button>
 
-        <button id="pause-btn" class="circle-icon-btn" aria-label="Pause or resume">
+        <button id="pause-btn" class="glass-circle-btn" aria-label="Pause or resume">
           <svg id="pause-icon" width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
             <rect x="6" y="5" width="4" height="14" rx="1"/>
             <rect x="14" y="5" width="4" height="14" rx="1"/>
@@ -109,98 +148,122 @@
         </button>
       </header>
 
-      <div class="practice-header">
-        <h2 id="practice-title">Box Breathing</h2>
-        <p id="practice-subtitle">Breathe in. Hold. Breathe out. Hold.</p>
+      <!-- Quick Technique Dropdown Menu in Practice -->
+      <div id="quick-tech-menu" class="quick-tech-menu">
+        <button class="quick-opt" data-tech="box">Box Breathing</button>
+        <button class="quick-opt" data-tech="relax">4-7-8 Calm</button>
+        <button class="quick-opt" data-tech="wimhof">Wim Hof</button>
+        <button class="quick-opt" data-tech="coherent">Coherent</button>
       </div>
 
+      <!-- Central Breathing Ring -->
       <div class="ring-stage">
-        <div id="breath-ring-wrap" class="breath-ring-wrap">
-          <div class="ring-ambient"></div>
-          <svg class="progress-svg" viewBox="0 0 220 220">
-            <circle class="ring-track" cx="110" cy="110" r="96" />
-            <circle id="ring-progress" class="ring-progress" cx="110" cy="110" r="96" />
+        <div id="breath-ring-scaler" class="breath-ring-scaler">
+          <div class="ring-glow"></div>
+          <svg class="ring-svg" viewBox="0 0 240 240">
+            <defs>
+              <linearGradient id="ringArcGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#67e8f9" />
+                <stop offset="55%" stop-color="#38bdf8" />
+                <stop offset="100%" stop-color="#818cf8" />
+              </linearGradient>
+            </defs>
+            <circle class="ring-base" cx="120" cy="120" r="102" />
+            <circle id="ring-arc" class="ring-arc" cx="120" cy="120" r="102" />
           </svg>
         </div>
 
-        <!-- Static Center Content (never stretches when ring scales) -->
-        <div class="ring-center-info">
-          <div id="center-tech-icon" class="center-tech-icon"></div>
-          <div id="phase-text" class="phase-text">Inhale</div>
-          <div id="phase-counter" class="phase-counter">4 / 4</div>
+        <!-- Static Center Labels (Never stretched when ring scales) -->
+        <div class="ring-center-content">
+          <div id="phase-label" class="phase-label">Inhale</div>
+          <div id="phase-countdown" class="phase-countdown">4</div>
         </div>
       </div>
 
-      <div class="wave-divider" aria-hidden="true">
-        <svg viewBox="0 0 360 36" preserveAspectRatio="none">
-          <path d="M0,26 Q110,26 150,14 T180,6 T210,14 Q250,26 360,26" fill="none" stroke="rgba(103, 232, 249, 0.35)" stroke-width="1.5" />
+      <!-- Dual Silk Energy Waves -->
+      <div class="silk-waves" aria-hidden="true">
+        <svg viewBox="0 0 400 64" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="waveGrad1" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="rgba(129, 140, 248, 0.05)" />
+              <stop offset="50%" stop-color="rgba(103, 232, 249, 0.55)" />
+              <stop offset="100%" stop-color="rgba(129, 140, 248, 0.05)" />
+            </linearGradient>
+            <linearGradient id="waveGrad2" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="rgba(56, 189, 248, 0.03)" />
+              <stop offset="50%" stop-color="rgba(129, 140, 248, 0.35)" />
+              <stop offset="100%" stop-color="rgba(56, 189, 248, 0.03)" />
+            </linearGradient>
+          </defs>
+          <path d="M0,44 C90,44 140,18 200,18 C260,18 310,44 400,44" fill="none" stroke="url(#waveGrad1)" stroke-width="1.8" />
+          <path d="M0,36 C100,48 155,24 220,26 C285,28 330,46 400,34" fill="none" stroke="url(#waveGrad2)" stroke-width="1.4" />
         </svg>
       </div>
 
-      <footer class="practice-footer">
-        <div class="status-pill">
-          <span class="status-item">
+      <!-- Bottom Status Pill & Prompt -->
+      <footer class="practice-bottom">
+        <div class="bottom-pill">
+          <span class="pill-cell">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
               <circle cx="12" cy="12" r="9"/>
               <polyline points="12 7 12 12 15 14"/>
             </svg>
-            <span id="duration-display">5 min</span>
+            <span id="duration-text">5 min</span>
           </span>
-          <span class="status-sep"></span>
-          <span class="status-item">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-              <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
-            </svg>
-            <span id="state-display">Calm</span>
+          <span class="pill-divider"></span>
+          <span class="pill-cell">
+            <span id="phase-fraction">1 / 4</span>
           </span>
         </div>
+
+        <p id="breath-guidance" class="breath-guidance">Breathe in slowly...</p>
       </footer>
 
-      <!-- Session Complete Overlay -->
-      <div id="complete-modal" class="overlay-modal">
-        <div class="modal-card">
-          <div class="modal-badge">
+      <!-- Completion Modal -->
+      <div id="complete-modal" class="modal-backdrop">
+        <div class="modal-box">
+          <div class="modal-check">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
               <polyline points="20 6 9 17 4 12"/>
             </svg>
           </div>
           <h3>Session Complete</h3>
-          <p id="complete-desc"></p>
-          <button id="complete-close-btn" class="primary-modal-btn">Done</button>
+          <p id="complete-info"></p>
+          <button id="complete-done-btn" class="modal-primary-btn">Done</button>
         </div>
       </div>
     </section>
 
-    <!-- SETTINGS SHEET (Accessible via top-right gear icon on Home) -->
-    <div id="settings-modal" class="overlay-modal">
-      <div class="modal-card settings-card">
-        <div class="modal-head">
-          <h3>Practice Settings</h3>
-          <button id="settings-close-btn" class="circle-icon-btn small" aria-label="Close settings">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <!-- SETTINGS MODAL -->
+    <div id="settings-modal" class="modal-backdrop">
+      <div class="modal-box settings-box">
+        <div class="modal-top">
+          <h3>Settings</h3>
+          <button id="settings-close-btn" class="glass-circle-btn mini" aria-label="Close">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <line x1="18" y1="6" x2="6" y2="18"/>
               <line x1="6" y1="6" x2="18" y2="18"/>
             </svg>
           </button>
         </div>
 
-        <div class="setting-group">
-          <label class="setting-label">Duration</label>
-          <div class="duration-options">
-            <button class="dur-opt" data-min="2">2 min</button>
-            <button class="dur-opt active" data-min="5">5 min</button>
-            <button class="dur-opt" data-min="10">10 min</button>
-            <button class="dur-opt" data-min="0">Open</button>
+        <div class="set-block">
+          <span class="set-label">Session Duration</span>
+          <div class="dur-grid">
+            <button class="dur-choice" data-min="2">2 min</button>
+            <button class="dur-choice active" data-min="5">5 min</button>
+            <button class="dur-choice" data-min="10">10 min</button>
+            <button class="dur-choice" data-min="0">Open</button>
           </div>
         </div>
 
-        <div class="setting-row">
+        <div class="set-row">
           <div>
-            <div class="setting-title">Soft Chime</div>
-            <div class="setting-sub">Subtle tone on breath transitions</div>
+            <div class="set-title">Soft Chime</div>
+            <div class="set-desc">Gentle sound on breath cues</div>
           </div>
-          <button id="sound-toggle" class="switch-btn" aria-pressed="false">
-            <span class="switch-knob"></span>
+          <button id="chime-toggle" class="toggle-switch" aria-pressed="false">
+            <span class="toggle-thumb"></span>
           </button>
         </div>
       </div>
