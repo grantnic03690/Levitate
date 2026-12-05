@@ -10,68 +10,176 @@
   <div id="app">
     <!-- Home Screen -->
     <main id="home-view" class="view active">
-      <div class="ambient-bg"></div>
+      <div class="ambient-glow" id="home-glow"></div>
 
       <header class="header">
-        <h1>Levitate</h1>
-        <p class="subtitle">Choose a rhythm</p>
+        <div class="brand-row">
+          <h1>Levitate</h1>
+          <span id="stats-pill" class="stats-pill">0 sessions</span>
+        </div>
+        <p class="subtitle">Breathe with intention</p>
       </header>
 
+      <div class="duration-bar" role="group" aria-label="Session duration">
+        <button class="dur-btn" data-min="2">2 min</button>
+        <button class="dur-btn" data-min="5">5 min</button>
+        <button class="dur-btn" data-min="10">10 min</button>
+        <button class="dur-btn active" data-min="0">Endless</button>
+      </div>
+
       <div class="techniques">
-        <button class="tech-card" data-tech="box">
-          <div class="tech-info">
-            <span class="tech-title">Box Breathing</span>
-            <span class="tech-meta">4 · 4 · 4 · 4</span>
+        <button class="tech-card" data-tech="box" style="--card-rgb: 56, 189, 248;">
+          <div class="tech-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="4" y="4" width="16" height="16" rx="4"/>
+            </svg>
           </div>
-          <span class="tech-dot"></span>
+          <div class="tech-info">
+            <div class="tech-top">
+              <span class="tech-title">Box Breathing</span>
+              <span class="tech-tag">Focus</span>
+            </div>
+            <span class="tech-meta">4s in · 4s hold · 4s out · 4s hold</span>
+          </div>
+          <svg class="chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 18l6-6-6-6"/>
+          </svg>
         </button>
 
-        <button class="tech-card" data-tech="relax">
-          <div class="tech-info">
-            <span class="tech-title">4-7-8 Calm</span>
-            <span class="tech-meta">4 · 7 · 8</span>
+        <button class="tech-card" data-tech="relax" style="--card-rgb: 167, 139, 250;">
+          <div class="tech-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+            </svg>
           </div>
-          <span class="tech-dot"></span>
+          <div class="tech-info">
+            <div class="tech-top">
+              <span class="tech-title">4-7-8 Calm</span>
+              <span class="tech-tag">Sleep</span>
+            </div>
+            <span class="tech-meta">4s in · 7s hold · 8s out</span>
+          </div>
+          <svg class="chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 18l6-6-6-6"/>
+          </svg>
         </button>
 
-        <button class="tech-card" data-tech="wimhof">
-          <div class="tech-info">
-            <span class="tech-title">Wim Hof</span>
-            <span class="tech-meta">Deep rhythmic pace</span>
+        <button class="tech-card" data-tech="wimhof" style="--card-rgb: 251, 146, 60;">
+          <div class="tech-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+            </svg>
           </div>
-          <span class="tech-dot"></span>
+          <div class="tech-info">
+            <div class="tech-top">
+              <span class="tech-title">Wim Hof</span>
+              <span class="tech-tag">Energy</span>
+            </div>
+            <span class="tech-meta">2s deep in · 1.5s let go</span>
+          </div>
+          <svg class="chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 18l6-6-6-6"/>
+          </svg>
+        </button>
+
+        <button class="tech-card" data-tech="coherent" style="--card-rgb: 52, 211, 153;">
+          <div class="tech-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="8"/>
+              <circle cx="12" cy="12" r="3"/>
+            </svg>
+          </div>
+          <div class="tech-info">
+            <div class="tech-top">
+              <span class="tech-title">Coherent</span>
+              <span class="tech-tag">Balance</span>
+            </div>
+            <span class="tech-meta">5.5s in · 5.5s out</span>
+          </div>
+          <svg class="chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 18l6-6-6-6"/>
+          </svg>
         </button>
       </div>
     </main>
 
     <!-- Session Screen -->
     <section id="session-view" class="view">
+      <div class="ambient-glow session-glow"></div>
+
       <div class="top-bar">
         <button id="back-btn" class="icon-btn" aria-label="Back">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
             <path d="M15 18l-6-6 6-6"/>
           </svg>
         </button>
 
-        <span id="session-title" class="session-title"></span>
+        <div class="session-header-info">
+          <span id="session-title" class="session-title"></span>
+          <span id="cycle-label" class="cycle-label">Cycle 1</span>
+        </div>
 
-        <button id="haptic-btn" class="icon-btn active" aria-label="Toggle vibration" title="Vibration">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="7" y="4" width="10" height="16" rx="2"/>
-            <path d="M3 8v8"/>
-            <path d="M21 8v8"/>
+        <span id="session-clock" class="session-clock">00:00</span>
+      </div>
+
+      <div class="stage-wrapper">
+        <div class="stage">
+          <div class="orb-guide"></div>
+          <div id="orb-halo" class="orb-layer orb-halo"></div>
+          <div id="orb-outer" class="orb-layer orb-outer"></div>
+          <div id="orb-mid" class="orb-layer orb-mid"></div>
+          <div id="orb-core" class="orb-layer orb-core"></div>
+        </div>
+
+        <div class="phase-area">
+          <div id="phase-label" class="phase-label">Get Ready</div>
+          <div id="phase-dots" class="phase-dots"></div>
+        </div>
+      </div>
+
+      <div class="controls-bar">
+        <button id="sound-btn" class="pill-btn" aria-label="Toggle sound">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
           </svg>
+          <span>Sound</span>
+        </button>
+
+        <button id="pause-btn" class="pause-btn" aria-label="Pause or resume">
+          <svg id="pause-icon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+            <rect x="6" y="5" width="4" height="14" rx="1.5"/>
+            <rect x="14" y="5" width="4" height="14" rx="1.5"/>
+          </svg>
+          <svg id="play-icon" class="hidden" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+            <polygon points="7 5 19 12 7 19 7 5"/>
+          </svg>
+        </button>
+
+        <button id="haptic-btn" class="pill-btn active" aria-label="Toggle vibration">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 12h2"/>
+            <path d="M20 12h2"/>
+            <path d="M6 8v8"/>
+            <path d="M18 8v8"/>
+            <rect x="9" y="5" width="6" height="14" rx="2"/>
+          </svg>
+          <span>Haptic</span>
         </button>
       </div>
 
-      <div class="stage">
-        <div id="breath-halo" class="breath-halo"></div>
-        <div id="breath-orb" class="breath-orb"></div>
-        <div id="phase-label" class="phase-label"></div>
-      </div>
-
-      <div class="bottom-bar">
-        <span id="cycle-label" class="cycle-label">Cycle 1</span>
+      <!-- Completion Overlay -->
+      <div id="complete-overlay" class="complete-overlay">
+        <div class="complete-card">
+          <div class="complete-check">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"/>
+            </svg>
+          </div>
+          <h2>Session Complete</h2>
+          <p id="complete-summary"></p>
+          <button id="done-btn" class="done-btn">Done</button>
+        </div>
       </div>
     </section>
   </div>
