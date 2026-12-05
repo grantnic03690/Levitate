@@ -2,25 +2,25 @@ const TECHNIQUES = {
   box: {
     name: "Box Breathing",
     phases: [
-      { label: "Breathe In", duration: 4, scale: 2.85 },
-      { label: "Hold", duration: 4, scale: 2.85 },
-      { label: "Breathe Out", duration: 4, scale: 1.0 },
-      { label: "Hold", duration: 4, scale: 1.0 }
+      { label: "Breathe In", duration: 4, scale: 1.0, halo: 1.15, opacity: 0.95 },
+      { label: "Hold", duration: 4, scale: 1.0, halo: 1.15, opacity: 0.85 },
+      { label: "Breathe Out", duration: 4, scale: 0.18, halo: 0.25, opacity: 0.35 },
+      { label: "Hold", duration: 4, scale: 0.18, halo: 0.25, opacity: 0.3 }
     ]
   },
   relax: {
     name: "4-7-8 Calm",
     phases: [
-      { label: "Breathe In", duration: 4, scale: 2.85 },
-      { label: "Hold", duration: 7, scale: 2.85 },
-      { label: "Breathe Out", duration: 8, scale: 1.0 }
+      { label: "Breathe In", duration: 4, scale: 1.0, halo: 1.15, opacity: 0.95 },
+      { label: "Hold", duration: 7, scale: 1.0, halo: 1.15, opacity: 0.85 },
+      { label: "Breathe Out", duration: 8, scale: 0.18, halo: 0.25, opacity: 0.35 }
     ]
   },
   wimhof: {
-    name: "Wim Hof Rhythm",
+    name: "Wim Hof",
     phases: [
-      { label: "Breathe In", duration: 2, scale: 2.9 },
-      { label: "Let Go", duration: 1.5, scale: 1.05 }
+      { label: "Breathe In", duration: 2, scale: 1.05, halo: 1.2, opacity: 1.0 },
+      { label: "Let Go", duration: 1.5, scale: 0.22, halo: 0.3, opacity: 0.4 }
     ]
   }
 };
@@ -28,9 +28,9 @@ const TECHNIQUES = {
 const homeView = document.getElementById("home-view");
 const sessionView = document.getElementById("session-view");
 const sessionTitle = document.getElementById("session-title");
-const breathCircle = document.getElementById("breath-circle");
+const breathOrb = document.getElementById("breath-orb");
+const breathHalo = document.getElementById("breath-halo");
 const phaseLabel = document.getElementById("phase-label");
-const timerLabel = document.getElementById("timer-label");
 const cycleLabel = document.getElementById("cycle-label");
 const backBtn = document.getElementById("back-btn");
 const hapticBtn = document.getElementById("haptic-btn");
@@ -38,48 +38,48 @@ const hapticBtn = document.getElementById("haptic-btn");
 let activeTech = null;
 let phaseIndex = 0;
 let cycleCount = 1;
-let countdownInterval = null;
 let phaseTimeout = null;
+let labelTimeout = null;
 let hapticEnabled = true;
 
 function pulseHaptic() {
   if (hapticEnabled && navigator.vibrate) {
-    navigator.vibrate(18);
+    navigator.vibrate(14);
   }
 }
 
 function clearTimers() {
-  clearInterval(countdownInterval);
   clearTimeout(phaseTimeout);
-  countdownInterval = null;
+  clearTimeout(labelTimeout);
   phaseTimeout = null;
+  labelTimeout = null;
+}
+
+function setLabelSmooth(text) {
+  phaseLabel.classList.remove("visible");
+  clearTimeout(labelTimeout);
+  labelTimeout = setTimeout(() => {
+    phaseLabel.textContent = text;
+    phaseLabel.classList.add("visible");
+  }, 180);
 }
 
 function runPhase() {
   if (!activeTech) return;
-  clearTimers();
+  clearTimeout(phaseTimeout);
 
   const phase = activeTech.phases[phaseIndex];
-  const durationMs = phase.duration * 1000;
-
   pulseHaptic();
-  phaseLabel.textContent = phase.label;
+
+  setLabelSmooth(phase.label);
   cycleLabel.textContent = `Cycle ${cycleCount}`;
 
-  breathCircle.style.transitionDuration = `${phase.duration}s`;
-  breathCircle.style.transform = `scale(${phase.scale})`;
+  breathOrb.style.transitionDuration = `${phase.duration}s`;
+  breathOrb.style.transform = `scale(${phase.scale})`;
 
-  let remaining = Math.ceil(phase.duration);
-  timerLabel.textContent = `${remaining}s`;
-
-  countdownInterval = setInterval(() => {
-    remaining -= 1;
-    if (remaining > 0) {
-      timerLabel.textContent = `${remaining}s`;
-    } else {
-      timerLabel.textContent = "";
-    }
-  }, 1000);
+  breathHalo.style.transitionDuration = `${phase.duration}s`;
+  breathHalo.style.transform = `scale(${phase.halo})`;
+  breathHalo.style.opacity = `${phase.opacity}`;
 
   phaseTimeout = setTimeout(() => {
     phaseIndex += 1;
@@ -88,7 +88,7 @@ function runPhase() {
       cycleCount += 1;
     }
     runPhase();
-  }, durationMs);
+  }, phase.duration * 1000);
 }
 
 function startSession(techKey) {
@@ -98,43 +98,46 @@ function startSession(techKey) {
   phaseIndex = 0;
   cycleCount = 1;
   sessionTitle.textContent = activeTech.name;
+  cycleLabel.textContent = "Cycle 1";
+
+  breathOrb.style.transitionDuration = "0.35s";
+  breathOrb.style.transform = "scale(0.18)";
+  breathHalo.style.transitionDuration = "0.35s";
+  breathHalo.style.transform = "scale(0.25)";
+  breathHalo.style.opacity = "0.35";
+
+  phaseLabel.classList.remove("visible");
+  phaseLabel.textContent = "";
 
   homeView.classList.remove("active");
   sessionView.classList.add("active");
 
-  breathCircle.style.transitionDuration = "0.2s";
-  breathCircle.style.transform = "scale(1)";
-  phaseLabel.textContent = "Get Ready";
-  timerLabel.textContent = "";
-  cycleLabel.textContent = "Cycle 1";
-
-  phaseTimeout = setTimeout(runPhase, 700);
+  phaseTimeout = setTimeout(runPhase, 600);
 }
 
 function stopSession() {
   clearTimers();
   activeTech = null;
 
-  breathCircle.style.transitionDuration = "0.4s";
-  breathCircle.style.transform = "scale(1)";
-  phaseLabel.textContent = "Ready";
-  timerLabel.textContent = "";
+  phaseLabel.classList.remove("visible");
+  breathOrb.style.transitionDuration = "0.4s";
+  breathOrb.style.transform = "scale(0.18)";
+  breathHalo.style.transitionDuration = "0.4s";
+  breathHalo.style.transform = "scale(0.25)";
+  breathHalo.style.opacity = "0.3";
 
   sessionView.classList.remove("active");
   homeView.classList.add("active");
 }
 
 document.querySelectorAll(".tech-card").forEach((card) => {
-  card.addEventListener("click", () => {
-    startSession(card.dataset.tech);
-  });
+  card.addEventListener("click", () => startSession(card.dataset.tech));
 });
 
 backBtn.addEventListener("click", stopSession);
 
 hapticBtn.addEventListener("click", () => {
   hapticEnabled = !hapticEnabled;
-  hapticBtn.textContent = hapticEnabled ? "Vibe: On" : "Vibe: Off";
-  hapticBtn.classList.toggle("active-haptic", hapticEnabled);
+  hapticBtn.classList.toggle("active", hapticEnabled);
+  if (hapticEnabled) pulseHaptic();
 });
-
