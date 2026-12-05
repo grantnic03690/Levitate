@@ -1,1 +1,61 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Levitate</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- Home Screen -->
+    <main id="home-view" class="view active">
+      <header class="header">
+        <h1>Levitate</h1>
+        <p class="subtitle">Select a rhythm</p>
+      </header>
+
+      <div class="techniques">
+        <button class="tech-card" data-tech="box">
+          <div class="tech-title">Box Breathing</div>
+          <div class="tech-meta">4s in · 4s hold · 4s out · 4s hold</div>
+        </button>
+
+        <button class="tech-card" data-tech="relax">
+          <div class="tech-title">4-7-8 Calm</div>
+          <div class="tech-meta">4s in · 7s hold · 8s out</div>
+        </button>
+
+        <button class="tech-card" data-tech="wimhof">
+          <div class="tech-title">Wim Hof Rhythm</div>
+          <div class="tech-meta">2s deep in · 1.5s let go</div>
+        </button>
+      </div>
+    </main>
+
+    <!-- Session Screen -->
+    <section id="session-view" class="view">
+      <div class="top-bar">
+        <button id="back-btn" class="ghost-btn" aria-label="Back">Back</button>
+        <span id="session-title" class="session-title"></span>
+        <button id="haptic-btn" class="ghost-btn active-haptic" aria-label="Toggle vibration">Vibe: On</button>
+      </div>
+
+      <div class="stage">
+        <div class="aura"></div>
+        <div id="breath-circle" class="breath-circle">
+          <span id="phase-label" class="phase-label">Ready</span>
+          <span id="timer-label" class="timer-label"></span>
+        </div>
+      </div>
+
+      <div class="bottom-bar">
+        <span id="cycle-label" class="cycle-label">Cycle 1</span>
+      </div>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
