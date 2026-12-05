@@ -16,7 +16,6 @@ jobs:
         with:
           distribution: "temurin"
           java-version: "17"
-      - uses: android-actions/setup-android@v3
       - run: npm install
       - run: npx cap add android
       - run: sed -i 's/minSdkVersion = [0-9]*/minSdkVersion = 28/' android/variables.gradle
